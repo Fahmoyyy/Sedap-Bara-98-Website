@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antrian Pesanan | Sedap Bara 98</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#141210">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/tailwind.js"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { bara: '#E62E00', api: '#FFCC00', arang: '#141210', arang2: '#1F1B18', krem: '#FBF0D3' },
+        fontFamily: { display: ['Anton', 'Impact', 'Arial Narrow', 'sans-serif'], sans: ['Bricolage Grotesque', 'Segoe UI', 'system-ui', 'sans-serif'] },
+      } },
+    };
+  </script>
+</head>
+<body class="bg-arang font-sans text-krem antialiased">
+
+  <!-- LOGIN -->
+  <main id="loginView" class="grid min-h-[100svh] place-items-center px-4">
+    <form id="formLogin" class="w-full max-w-sm rounded-3xl bg-krem p-7 text-arang shadow-2xl">
+      <img src="assets/img/logo.png" alt="" class="mx-auto h-20 w-auto">
+      <h1 class="mt-3 text-center font-display text-4xl uppercase">Antrian Pesanan</h1>
+      <p class="mt-1 text-center text-sm opacity-70">Khusus penjual Sedap Bara 98</p>
+      <label for="pw" class="mt-6 block text-sm font-bold">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required class="inp">
+      <p id="loginErr" class="mt-3 hidden rounded-xl bg-bara/10 px-3 py-2 text-sm font-semibold text-bara" role="alert"></p>
+      <button class="mt-5 w-full rounded-2xl bg-bara px-5 py-3.5 font-bold text-white transition hover:bg-arang">Masuk</button>
+      <a href="/" class="mt-4 block text-center text-sm font-semibold underline underline-offset-2">Kembali ke beranda</a>
+    </form>
+  </main>
+
+  <!-- DASBOR -->
+  <div id="dashView" class="hidden">
+    <header class="sticky top-0 z-40 border-b border-krem/10 bg-arang/95 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div class="flex items-center gap-2.5">
+          <img src="assets/img/logo.png" alt="" class="h-10 w-auto">
+          <span class="font-display text-xl tracking-wide">ANTRIAN <span class="text-api">SEDAP BARA 98</span></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="tanggal" type="date" class="rounded-full border border-krem/30 bg-arang2 px-4 py-2 text-sm [color-scheme:dark]" aria-label="Tanggal">
+          <button id="btnMuat" type="button" class="rounded-full border border-krem/30 px-4 py-2 text-sm font-semibold transition hover:bg-krem hover:text-arang">Muat ulang</button>
+          <button id="btnSuara" type="button" class="rounded-full border border-krem/30 px-4 py-2 text-sm font-semibold transition hover:bg-krem hover:text-arang" aria-pressed="false">Bunyi: mati</button>
+          <button id="btnKeluar" type="button" class="rounded-full bg-bara px-4 py-2 text-sm font-bold text-white transition hover:bg-api hover:text-arang">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <div id="ringkas" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"></div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Saring pesanan">
+          <button class="filter" data-f="aktif" aria-selected="true">Aktif</button>
+          <button class="filter" data-f="siap" aria-selected="false">Siap diambil</button>
+          <button class="filter" data-f="selesai" aria-selected="false">Selesai</button>
+          <button class="filter" data-f="semua" aria-selected="false">Semua</button>
+        </div>
+        <p id="info" class="text-sm text-krem/60"></p>
+      </div>
+
+      <div id="daftar" class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+    </main>
+  </div>
+
+  <div id="toast" role="status" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full bg-api px-5 py-2.5 text-sm font-bold text-arang opacity-0 transition-opacity"></div>
+  <script type="module" src="assets/js/antrian.js"></script>
+</body>
+</html>

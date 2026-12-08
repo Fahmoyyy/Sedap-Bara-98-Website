@@ -1,0 +1,11 @@
+{
+  "name": "sedapbara98",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  },
+  "scripts": {
+    "build": "echo \"Situs statis di folder public, tanpa proses build\""
+  }
+}
