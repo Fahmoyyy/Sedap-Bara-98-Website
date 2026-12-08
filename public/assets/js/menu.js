@@ -4,7 +4,7 @@
 export const SAMBAL = ['Saus Barbeque', 'Sambal Chili Oil Daun Jeruk', 'Sambal Bara'];
 
 // Isian yang bisa dipilih untuk setiap tusuk
-export const ISIAN = ['Bakso', 'Sosis', 'Jamur Kuping', 'Jamur Kancing', 'Dumpling'];
+export const ISIAN = ['Bakso', 'Sosis', 'Jamur Kuping', 'Dumpling'];
 
 // pilih: pilih satu dari daftar | tusuk: jumlah tusuk yang isiannya bebas dipilih (boleh sama)
 export const MENU = [
@@ -26,7 +26,7 @@ export const MENU = [
   {
     id: 'p3', nama: 'Paket 3', harga: 20000, rec: true,
     isi: ['4 tusuk, isian bebas pilih (boleh sama)', 'Gratis 1 Es Teh'],
-    tusuk: 4, awal: ['Bakso', 'Sosis', 'Jamur Kuping', 'Jamur Kancing'],
+    tusuk: 4, awal: ['Bakso', 'Sosis', 'Jamur Kuping', 'Dumpling'],
   },
 ];
 
