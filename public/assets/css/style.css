@@ -146,3 +146,7 @@ body { overflow-x: hidden; overflow-x: clip; animation: bodyIn .25s .05s both; }
 .menu-card h3 { font-family: Anton, Impact, sans-serif; font-size: 2rem; line-height: 1; text-transform: uppercase; }
 .menu-card .harga { font-family: Anton, Impact, sans-serif; font-size: 2rem; line-height: 1; color: #FFCC00; }
 .menu-card ul { font-size: .95rem; line-height: 1.4; list-style: disc; padding-left: 1.1rem; flex: 1; }
+.tusuk { display: flex; flex-direction: column; gap: .2rem; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; opacity: .95; }
+.tusuk select { min-height: 2.75rem; padding: .4rem .7rem; border-radius: .8rem; border: 1.5px solid rgba(251, 240, 211, .45); background: #141210; color: #FBF0D3; font-size: .95rem; font-weight: 600; text-transform: none; letter-spacing: 0; cursor: pointer; }
+.tusuk select:focus { outline: 2px solid #FFCC00; outline-offset: 1px; }
+.paket.rec .tusuk select { border-color: rgba(255, 255, 255, .6); background: #B82400; color: #fff; }

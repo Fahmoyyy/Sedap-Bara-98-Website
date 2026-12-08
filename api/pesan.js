@@ -1,4 +1,4 @@
-import { MENU, SAMBAL } from '../public/assets/js/menu.js';
+import { MENU, SAMBAL, opsiValid } from '../public/assets/js/menu.js';
 import { sql, pastikanTabel, bacaBody, kirim, kodeAcak, KOLOM } from './_lib.js';
 
 const bersih = (s, maks) => String(s ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, maks);
@@ -39,8 +39,11 @@ export default async function handler(req, res) {
       const m = MENU.find((x) => x.id === it?.id);
       const qty = Math.floor(Number(it?.qty));
       if (!m || !(qty >= 1 && qty <= 50)) return kirim(res, 400, { error: 'Isi pesanan tidak valid.' });
-      if (m.pilih && !m.pilih.includes(it.opsi)) return kirim(res, 400, { error: `Pilihan ${m.nama} tidak valid.` });
-      items.push({ id: m.id, nama: m.nama, opsi: m.pilih ? it.opsi : null, qty, harga: m.harga, subtotal: m.harga * qty });
+      const opsi = (m.pilih || m.tusuk) ? opsiValid(m, it.opsi) : null;
+      if ((m.pilih || m.tusuk) && !opsi) return kirim(res, 400, { error: `Pilihan isi ${m.nama} tidak valid.` });
+      const ada = items.find((x) => x.id === m.id && x.opsi === opsi);
+      if (ada) { ada.qty += qty; ada.subtotal = ada.harga * ada.qty; continue; }
+      items.push({ id: m.id, nama: m.nama, opsi, qty, harga: m.harga, subtotal: m.harga * qty });
     }
     if (!items.length) return kirim(res, 400, { error: 'Keranjang masih kosong.' });
     if (items.reduce((a, b) => a + b.qty, 0) > 100) return kirim(res, 400, { error: 'Pesanan terlalu banyak, hubungi WA kami.' });

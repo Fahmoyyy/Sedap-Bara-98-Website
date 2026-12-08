@@ -354,7 +354,7 @@
           <span class="harga">${m.harga / 1000}K</span>
         </div>
         <ul>${m.isi.map((x) => `<li>${x}</li>`).join('')}</ul>
-        <p class="text-sm opacity-80">Pilihan: ${m.pilih.join(' / ')}</p>
+        <p class="text-sm opacity-80">${m.pilih ? `Pilihan: ${m.pilih.join(' / ')}` : `Contoh isi: ${m.awal.join(' + ')}`}</p>
       </article>`).join('');
   </script>
 </body>

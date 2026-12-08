@@ -1,4 +1,4 @@
-import { MENU, SAMBAL, STATUS, rupiah } from './menu.js';
+import { MENU, SAMBAL, STATUS, ISIAN, susunIsian, rupiah } from './menu.js';
 
 const WA_NUMBER = '6281223378422';
 const SIMPAN = 'sb98_pesanan'; // kode pesanan terakhir di HP ini
@@ -6,7 +6,8 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* ---------- Keranjang ---------- */
-const pilihan = Object.fromEntries(MENU.map((m) => [m.id, m.pilih ? m.pilih[0] : null]));
+const pilihan = Object.fromEntries(MENU.map((m) => [m.id, m.pilih ? m.pilih[0] : m.tusuk ? [...m.awal] : null]));
+const opsiSekarang = (id) => (Array.isArray(pilihan[id]) ? susunIsian(pilihan[id]) : pilihan[id] ?? '');
 const keranjang = new Map(); // key "id|opsi" -> {id, opsi, qty}
 
 $('menuList').innerHTML = MENU.map((m) => `
@@ -22,6 +23,11 @@ $('menuList').innerHTML = MENU.map((m) => `
     ${m.pilih ? `<div class="flex flex-wrap gap-2" role="group" aria-label="Pilihan ${m.nama}">
       ${m.pilih.map((o) => `<button type="button" class="chip" data-opsi="${o}" aria-pressed="${o === pilihan[m.id]}">${o}</button>`).join('')}
     </div>` : ''}
+    ${m.tusuk ? `<div class="grid grid-cols-2 gap-2" role="group" aria-label="Isi ${m.nama}">
+      ${m.awal.map((v, i) => `<label class="tusuk"><span>Tusuk ${i + 1}</span>
+        <select data-tusuk="${i}" aria-label="${m.nama} tusuk ${i + 1}">${ISIAN.map((o) => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select></label>`).join('')}
+    </div>
+    <p class="combo text-sm font-semibold opacity-90" aria-live="polite">Isi: ${susunIsian(m.awal)}</p>` : ''}
     <button type="button" class="tambah" data-tambah>+ Tambah</button>
   </article>`).join('');
 
@@ -37,10 +43,18 @@ $('menuList').addEventListener('click', (e) => {
     pilihan[id] = chip.dataset.opsi;
     card.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
   } else if (e.target.closest('[data-tambah]')) {
-    ubah(`${id}|${pilihan[id] ?? ''}`, 1);
+    ubah(`${id}|${opsiSekarang(id)}`, 1);
     const b = e.target.closest('[data-tambah]');
     b.classList.add('pop'); setTimeout(() => b.classList.remove('pop'), 250);
   }
+});
+
+$('menuList').addEventListener('change', (e) => {
+  const sel = e.target.closest('[data-tusuk]');
+  if (!sel) return;
+  const card = sel.closest('.paket');
+  pilihan[card.dataset.id][Number(sel.dataset.tusuk)] = sel.value;
+  card.querySelector('.combo').textContent = `Isi: ${opsiSekarang(card.dataset.id)}`;
 });
 
 $('cartLines').addEventListener('click', (e) => {
