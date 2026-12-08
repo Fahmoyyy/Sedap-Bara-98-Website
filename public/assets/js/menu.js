@@ -1,7 +1,7 @@
 // Data menu Sedap Bara 98 (Revisi 7). Dipakai bersama oleh halaman web dan server (api/).
 // Ubah harga atau isi menu cukup di file ini.
 
-export const SAMBAL = ['Bara Asap BBQ', 'Sambal Garlic Pedas Bikin Nagih', 'Sambal Korek Daun Jeruk'];
+export const SAMBAL = ['Saus Barbeque', 'Sambal Chili Oil Daun Jeruk', 'Sambal Bara'];
 
 export const MENU = [
   {

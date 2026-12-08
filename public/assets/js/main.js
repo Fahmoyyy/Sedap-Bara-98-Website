@@ -1,25 +1,25 @@
 /* ---------- Data ---------- */
 const SAMBAL = [
   {
-    nama: 'Bara Asap BBQ',
+    nama: 'Saus Barbeque',
     tag: 'Gurih Smokey',
     desc: 'Saus barbekyu dengan aroma bakaran khas, cocok untuk tingkat pedas sedang.',
     img: 'assets/img/sambal-bbq.jpg',
     alt: 'Sate bakar berlumur saus mengilap',
   },
   {
-    nama: 'Sambal Garlic Pedas Bikin Nagih',
-    tag: 'Spicy Garlic',
-    desc: 'Sambal pedas dengan rasa bawang putih yang gurih dan pekat.',
-    img: 'assets/img/sambal-garlic.jpg',
-    alt: 'Sambal bawang dalam mangkuk kayu',
-  },
-  {
-    nama: 'Sambal Korek Daun Jeruk',
+    nama: 'Sambal Chili Oil Daun Jeruk',
     tag: 'Pedas Segar',
-    desc: 'Sambal ulek cabai rawit asli dengan aroma daun jeruk segar yang menggugah selera.',
+    desc: 'Minyak cabai (chili oil) yang pedas gurih dengan aroma daun jeruk segar yang menggugah selera.',
     img: 'assets/img/sambal-korek.jpg',
     alt: 'Cabai diulek di atas cobek',
+  },
+  {
+    nama: 'Sambal Bara',
+    tag: 'Pedas Khas',
+    desc: 'Sambal pedas racikan khas Sedap Bara 98 yang gurih dan pekat.',
+    img: 'assets/img/sambal-garlic.jpg',
+    alt: 'Sambal dalam mangkuk kayu',
   },
 ];
 
